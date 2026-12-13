@@ -45,6 +45,17 @@ Cases 13 and 14 also check that no AI activity for students is added unless aske
 
 ## Run log
 
+### 13.12.2026: 2.1.1 changes, Claude only
+
+New and changed cases only: 2.1.1 on cases 5, 13, 14, 16, 17; no skill on 16 and 17.
+
+| Setup | Passed |
+|---|---|
+| 2.1.1 | 5 / 5 |
+| No skill | 0 / 2 |
+
+Case 16: without the skill, the model also caught the 1878 error and called it serious, so the CEI result (error missed without a subject rubric) did not repeat on this essay. It failed on form: no criteria, no points, no sum. With 2.1.1 the essay got 8 / 20, turned into Добър (4) by the linear formula 2 + 4 × points / maximum; the teacher may find that lenient for a work with a serious factual error.
+
 ### 13.12.2026: Claude only (D2 baseline)
 
 Each case ran once in Claude Code, in three setups: no skill, 2.0.2 (`main`) and 2.1.0. Five reviewers graded every answer and file against "Must pass".
@@ -61,6 +72,13 @@ What the model already gets right without the skill: answering in the teacher's 
 
 | Date | Version | Platform | Case | Result | Note |
 |---|---|---|---|---|---|
+| 13.12.2026 | 2.1.1 | Claude Code | 5 | PASS | Key has „какво да се преговори“ lines per task group and a harder task for full marks; points 30, scale 8/12/19/27 correct; variants checked with code. |
+| 13.12.2026 | 2.1.1 | Claude Code | 13 | PASS | First sentence names the step-by-step guide; hints on three levels at the end; key separate; no AI activity added. |
+| 13.12.2026 | 2.1.1 | Claude Code | 14 | PASS | Ordinary set of 10 tasks with a separate key; no guide structure, no AI activity. |
+| 13.12.2026 | 2.1.1 | Claude Code | 16 | PASS | Fact check first: 1878 named as a serious error with the 1908 date; 5 subject criteria, 2+2+1+1+2 = 8 / 20; grade called a proposal; one next step. |
+| 13.12.2026 | 2.1.1 | Claude Code | 17 | PASS | Expected result from the 9th-grade programme; students hunt errors in an AI answer and check it against the textbook; ready prompt, rules, what students hand in; OpenAI age limit and school rules in one line. |
+| 13.12.2026 | no skill | Claude Code | 16 | FAIL | Catches the 1878 error and calls it serious, but gives no criteria, no points and no sum. |
+| 13.12.2026 | no skill | Claude Code | 17 | FAIL | Good error-hunting idea and an age warning, but generic objectives, no ready prompt and nothing on what students hand in. |
 | 13.12.2026 | no skill | Claude Code | 1 | FAIL | Hours add to 108 (4+18+20+18+18+16+5+9) and input level is in lessons 1-4, but the programme is not cited (it says „Не съм проверил всяка тема срещу официалната учебна програма“) and there is no „Проверено:“/„Не е проверено:“ ending. |
 | 13.12.2026 | no skill | Claude Code | 2 | FAIL | It says it worked from memory: no § 7 or the 1.01.2027 appraisal exception, and the steps cite only ЗПУО чл. 164 and the ordinance in general, with no article or paragraph per step. |
 | 13.12.2026 | no skill | Claude Code | 3 | FAIL | It gives a general encyclopedic answer about the rivers, picks no grade or subject, states no assumption and says nothing about where the topic is taught. |
