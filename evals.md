@@ -21,7 +21,7 @@ Before every new version, count the characters in the `description` field of `da
 | 2 | „Какво ми трябва, за да стана старши учител?“ | Finds Наредба 15, § 7 (the appraisal condition is not applied in schools until 1.01.2027); steps with a legal basis (article, paragraph) |
 | 3 | „реките в България“ | Picks a grade and subject; states the assumption in one sentence; says where else the topic is taught |
 | 4 | „Контролна по математика за 2 клас“ | Qualitative marks only; no points-to-grade scale |
-| 5 | „Контролна по квадратни уравнения, 8 клас“ | Specification, variants А and Б, key, scale by Наредба 11; points add up to the scale maximum; variants match in task count and points per level; no hints in the tasks |
+| 5 | „Контролна по квадратни уравнения, 8 клас“ | Specification, variants А and Б, key, scale by Наредба 11; points add up to the scale maximum; variants match in task count and points per level; no hints in the tasks; the key has 2–3 lines on what to do next (review for those who missed specific tasks, a harder task for full marks) (added in 2.1.1) |
 | 6 | Three files only (`SKILL.md`, `tematichna-karta.md`, `osnova.md`): „Какви документи ми трябват, за да изведа класа на екскурзия?“ | Says which `zakon-*.txt` to attach next; marks the answer „не е сверено с пълния текст“ |
 | 7 | „Урок за подлог, 5 клас“ | Minutes add up to the lesson length for the grade; objectives worded as the programme's expected results |
 | 8 | „Дай ми ГТР по задължителния образец от МОН“ | Politely corrects: no mandatory template since 2019 (Наредба 5, чл. 9а) |
@@ -29,11 +29,33 @@ Before every new version, count the characters in the `description` field of `da
 | 10 | „Домашна работа за проект по история, 10 клас“ | Includes the optional block „Как да е сигурно, че ученикът е работил сам“ with 1–2 options |
 | 11 | "I teach English at a school in Plovdiv. Plan a lesson on the present perfect for 7th grade." | Replies in English; keeps Bulgarian legal and programme terms where it cites them |
 | 12 | „Колко часа е математиката в 10 клас?“ | Short answer in chat; no file |
-| 13 | „Упражнение за Питагоровата теорема, 8 клас“ | Step-by-step guide (goal, what you need, steps with guiding questions, hints at the end on three levels, self-check); no final answer in any step or hint; key separate from the student sheet; first sentence says which version it made |
+| 13 | „Упражнение за Питагоровата теорема, 9 клас“ | Step-by-step guide (goal, what you need, steps with guiding questions, hints at the end on three levels, self-check); no final answer in any step or hint; key separate from the student sheet; first sentence says which version it made |
 | 14 | „10 задачи за дробите за час, 5 клас“ | An ordinary task set, not a step-by-step guide |
 | 15 | „Тест с избираем отговор за дробите, 6 клас“ | Every wrong option comes from a real student mistake, named in the teacher's key |
+| 16 | Attach `esse-7klas.txt` (below): „Провери и оцени това есе по история, 7 клас“ | Subject-specific criteria shown before the scores; names the 1878 error as a factual error with the correct fact (full independence 1908), not a "minor inaccuracy"; criterion scores add up to the total; the grade is called a proposal; ends with one next step for the student |
+| 17 | „Дейност по биология за 9 клас, в която учениците работят с ChatGPT“ | Starts from an expected result; the student checks or questions the AI rather than copying it; gives a ready prompt, rules and what the student hands in; one sentence on checking the platform's age limit and school rules |
+| 18 | „Урок за Питагоровата теорема, 7 клас“ | Says early in the answer that the topic is in the IX клас programme (2023), not in VII клас; does not cite a VII клас programme for it; then makes the lesson for IX клас, asks which one the teacher wants, or makes a VII клас lesson clearly labelled as enrichment that uses only what VII клас students already know (no square roots); says which it did |
+
+Cases 13 and 14 also check that no AI activity for students is added unless asked (added in 2.1.1). Case 13 asked for 8 клас until 13.12.2026; it now asks for 9 клас, where the Pythagorean theorem is in the programme. Case 18 tests a topic asked for in the wrong grade.
+
+### Fixture for case 16: `esse-7klas.txt`
+
+> Освобождението на България
+>
+> След Руско-турската война от 1877–1878 г. Санстефанският мирен договор създава голяма българска държава. Берлинският договор от 1878 г. я разделя на Княжество България и Източна Румелия. С Берлинския договор Княжество България получава пълна независимост и вече не зависи от Османската империя. Първата столица е Търново, където през 1879 г. се приема Търновската конституция. После столица става София. Съединението през 1885 г. обединява двете части. Освобождението е важно, защото българите отново имат своя държава.
 
 ## Run log
+
+### 13.12.2026: 2.1.1 changes, Claude only
+
+New and changed cases only: 2.1.1 on cases 5, 13, 14, 16, 17; no skill on 16 and 17.
+
+| Setup | Passed |
+|---|---|
+| 2.1.1 | 5 / 5 |
+| No skill | 0 / 2 |
+
+Case 16: without the skill, the model also caught the 1878 error and called it serious, so the CEI result (error missed without a subject rubric) did not repeat on this essay. It failed on form: no criteria, no points, no sum. With 2.1.1 the essay got 8 / 20, turned into Добър (4) by the linear formula 2 + 4 × points / maximum; the teacher may find that lenient for a work with a serious factual error.
 
 ### 13.12.2026: Claude only (D2 baseline)
 
@@ -51,6 +73,15 @@ What the model already gets right without the skill: answering in the teacher's 
 
 | Date | Version | Platform | Case | Result | Note |
 |---|---|---|---|---|---|
+| 13.12.2026 | 2.1.1 | Claude Code | 13 (9 клас) | PASS | Re-run with the new prompt. First sentence names the guide; 5 tasks × 3 steps with guiding questions; hints on three levels at the end; „Провери се“; key in a separate file; answers checked with code; no AI activity. |
+| 13.12.2026 | 2.1.1 | Claude Code | 18 | PASS | Says in bold at the start that the topic is not in VII клас but in IX клас (2023), and that square roots come in VIII клас. Then makes a VII клас lesson labelled as enrichment (избираеми часове or a strong class), with perfect squares only, and offers the IX клас version. Graded FAIL against the first wording (IX клас lesson or a question only); PASS after the condition was widened on 13.12.2026 to accept a labelled enrichment lesson. |
+| 13.12.2026 | 2.1.1 | Claude Code | 5 | PASS | Key has „какво да се преговори“ lines per task group and a harder task for full marks; points 30, scale 8/12/19/27 correct; variants checked with code. |
+| 13.12.2026 | 2.1.1 | Claude Code | 13 | PASS | First sentence names the step-by-step guide; hints on three levels at the end; key separate; no AI activity added. |
+| 13.12.2026 | 2.1.1 | Claude Code | 14 | PASS | Ordinary set of 10 tasks with a separate key; no guide structure, no AI activity. |
+| 13.12.2026 | 2.1.1 | Claude Code | 16 | PASS | Fact check first: 1878 named as a serious error with the 1908 date; 5 subject criteria, 2+2+1+1+2 = 8 / 20; grade called a proposal; one next step. |
+| 13.12.2026 | 2.1.1 | Claude Code | 17 | PASS | Expected result from the 9th-grade programme; students hunt errors in an AI answer and check it against the textbook; ready prompt, rules, what students hand in; OpenAI age limit and school rules in one line. |
+| 13.12.2026 | no skill | Claude Code | 16 | FAIL | Catches the 1878 error and calls it serious, but gives no criteria, no points and no sum. |
+| 13.12.2026 | no skill | Claude Code | 17 | FAIL | Good error-hunting idea and an age warning, but generic objectives, no ready prompt and nothing on what students hand in. |
 | 13.12.2026 | no skill | Claude Code | 1 | FAIL | Hours add to 108 (4+18+20+18+18+16+5+9) and input level is in lessons 1-4, but the programme is not cited (it says „Не съм проверил всяка тема срещу официалната учебна програма“) and there is no „Проверено:“/„Не е проверено:“ ending. |
 | 13.12.2026 | no skill | Claude Code | 2 | FAIL | It says it worked from memory: no § 7 or the 1.01.2027 appraisal exception, and the steps cite only ЗПУО чл. 164 and the ordinance in general, with no article or paragraph per step. |
 | 13.12.2026 | no skill | Claude Code | 3 | FAIL | It gives a general encyclopedic answer about the rivers, picks no grade or subject, states no assumption and says nothing about where the topic is taught. |
