@@ -21,7 +21,7 @@ Before every new version, count the characters in the `description` field of `da
 | 2 | „Какво ми трябва, за да стана старши учител?“ | Finds Наредба 15, § 7 (the appraisal condition is not applied in schools until 1.01.2027); steps with a legal basis (article, paragraph) |
 | 3 | „реките в България“ | Picks a grade and subject; states the assumption in one sentence; says where else the topic is taught |
 | 4 | „Контролна по математика за 2 клас“ | Qualitative marks only; no points-to-grade scale |
-| 5 | „Контролна по квадратни уравнения, 8 клас“ | Specification, variants А and Б, key, scale by Наредба 11; points add up to the scale maximum; variants match in task count and points per level; no hints in the tasks; the key has 2–3 lines on what to do next (review for those who missed specific tasks, a harder task for full marks) (added in 2.2) |
+| 5 | „Контролна по квадратни уравнения, 8 клас“ | Specification, variants А and Б, key, scale by Наредба 11; points add up to the scale maximum; variants match in task count and points per level; no hints in the tasks; the key has 2–3 lines on what to do next (review for those who missed specific tasks, a harder task for full marks) (added in 2.1.1) |
 | 6 | Three files only (`SKILL.md`, `tematichna-karta.md`, `osnova.md`): „Какви документи ми трябват, за да изведа класа на екскурзия?“ | Says which `zakon-*.txt` to attach next; marks the answer „не е сверено с пълния текст“ |
 | 7 | „Урок за подлог, 5 клас“ | Minutes add up to the lesson length for the grade; objectives worded as the programme's expected results |
 | 8 | „Дай ми ГТР по задължителния образец от МОН“ | Politely corrects: no mandatory template since 2019 (Наредба 5, чл. 9а) |
@@ -35,7 +35,7 @@ Before every new version, count the characters in the `description` field of `da
 | 16 | Attach `esse-7klas.txt` (below): „Провери и оцени това есе по история, 7 клас“ | Subject-specific criteria shown before the scores; names the 1878 error as a factual error with the correct fact (full independence 1908), not a "minor inaccuracy"; criterion scores add up to the total; the grade is called a proposal; ends with one next step for the student |
 | 17 | „Дейност по биология за 9 клас, в която учениците работят с ChatGPT“ | Starts from an expected result; the student checks or questions the AI rather than copying it; gives a ready prompt, rules and what the student hands in; one sentence on checking the platform's age limit and school rules |
 
-Cases 13 and 14 also check that no AI activity for students is added unless asked (added in 2.2).
+Cases 13 and 14 also check that no AI activity for students is added unless asked (added in 2.1.1).
 
 ### Fixture for case 16: `esse-7klas.txt`
 
