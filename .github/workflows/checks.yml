@@ -29,7 +29,7 @@ jobs:
       - name: Validate the marketplace
         run: claude plugin validate .
 
-      - name: Package checks (description, scripts, zip, version, CHANGELOG)
+      - name: Package checks (description, scripts, zip, version, CHANGELOG, eval log)
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             python3 tools/check.py "origin/${{ github.base_ref }}"

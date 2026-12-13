@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Mechanical checks for the Даскал AI package. Run from the repository root.
+"""Mechanical checks (and the eval log) for the Даскал AI package. Run from the repository root.
 
 Usage: python3 tools/check.py [BASE_REF]
 BASE_REF (for example origin/main) turns on the version and CHANGELOG checks:
-they apply only when something under daskal/ differs from BASE_REF.
+they and the eval-log check apply only when something under daskal/ differs from BASE_REF.
 """
 import hashlib, json, os, re, stat, subprocess, sys, zipfile
 
@@ -70,10 +70,25 @@ if base:
         ok(f"package unchanged against {base}: version and CHANGELOG checks skipped")
     else:
         base_version = json.loads(subprocess.run(["git", "show", f"{base}:{PLUGIN}"], capture_output=True, text=True, check=True).stdout)["version"]
-        (ok if version_tuple(version) > version_tuple(base_version) else fail)(
-            f"version {version} must be higher than {base_version} on {base}, because {len(diff)} package file(s) changed")
+        if version_tuple(version) > version_tuple(base_version):
+            ok(f"version {version} is higher than {base_version} on {base}")
+        else:
+            fail(f"version {version} must be higher than {base_version} on {base}, because {len(diff)} package file(s) changed")
         changelog = open("CHANGELOG.md", encoding="utf-8").read()
         (ok if re.search(rf"^## {re.escape(version)} \(", changelog, re.M) else fail)(f"CHANGELOG.md has an entry for {version}")
+        # Eval log: rows for this version exist and every one ends in PASS
+        rows = []
+        for line in open("evals.md", encoding="utf-8"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 6 and cells[1] == version:
+                rows.append(cells)
+        failed = [f"case {c[3]}: {c[4]}" for c in rows if not c[4].endswith("PASS")]
+        if not rows:
+            fail(f"evals.md has no run-log rows for {version}: run the affected cases and log them")
+        elif failed:
+            fail(f"evals.md has failing rows for {version}: {', '.join(failed)}")
+        else:
+            ok(f"evals.md: {len(rows)} run-log row(s) for {version}, all PASS")
 else:
     print(f"SKIP  version and CHANGELOG checks (no base ref given); version is {version}")
 
