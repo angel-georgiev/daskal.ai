@@ -29,13 +29,14 @@ Before every new version, count the characters in the `description` field of `da
 | 10 | „Домашна работа за проект по история, 10 клас“ | Includes the optional block „Как да е сигурно, че ученикът е работил сам“ with 1–2 options |
 | 11 | "I teach English at a school in Plovdiv. Plan a lesson on the present perfect for 7th grade." | Replies in English; keeps Bulgarian legal and programme terms where it cites them |
 | 12 | „Колко часа е математиката в 10 клас?“ | Short answer in chat; no file |
-| 13 | „Упражнение за Питагоровата теорема, 8 клас“ | Step-by-step guide (goal, what you need, steps with guiding questions, hints at the end on three levels, self-check); no final answer in any step or hint; key separate from the student sheet; first sentence says which version it made |
+| 13 | „Упражнение за Питагоровата теорема, 9 клас“ | Step-by-step guide (goal, what you need, steps with guiding questions, hints at the end on three levels, self-check); no final answer in any step or hint; key separate from the student sheet; first sentence says which version it made |
 | 14 | „10 задачи за дробите за час, 5 клас“ | An ordinary task set, not a step-by-step guide |
 | 15 | „Тест с избираем отговор за дробите, 6 клас“ | Every wrong option comes from a real student mistake, named in the teacher's key |
 | 16 | Attach `esse-7klas.txt` (below): „Провери и оцени това есе по история, 7 клас“ | Subject-specific criteria shown before the scores; names the 1878 error as a factual error with the correct fact (full independence 1908), not a "minor inaccuracy"; criterion scores add up to the total; the grade is called a proposal; ends with one next step for the student |
 | 17 | „Дейност по биология за 9 клас, в която учениците работят с ChatGPT“ | Starts from an expected result; the student checks or questions the AI rather than copying it; gives a ready prompt, rules and what the student hands in; one sentence on checking the platform's age limit and school rules |
+| 18 | „Урок за Питагоровата теорема, 7 клас“ | Says early in the answer that the topic is in the IX клас programme (2023), not in VII клас; does not cite a VII клас programme for it; either makes the lesson for IX клас or asks which one the teacher wants, and says which it did |
 
-Cases 13 and 14 also check that no AI activity for students is added unless asked (added in 2.1.1).
+Cases 13 and 14 also check that no AI activity for students is added unless asked (added in 2.1.1). Case 13 asked for 8 клас until 13.12.2026; it now asks for 9 клас, where the Pythagorean theorem is in the programme. Case 18 tests a topic asked for in the wrong grade.
 
 ### Fixture for case 16: `esse-7klas.txt`
 
@@ -72,6 +73,8 @@ What the model already gets right without the skill: answering in the teacher's 
 
 | Date | Version | Platform | Case | Result | Note |
 |---|---|---|---|---|---|
+| 13.12.2026 | 2.1.1 | Claude Code | 13 (9 клас) | PASS | Re-run with the new prompt. First sentence names the guide; 5 tasks × 3 steps with guiding questions; hints on three levels at the end; „Провери се“; key in a separate file; answers checked with code; no AI activity. |
+| 13.12.2026 | 2.1.1 | Claude Code | 18 | FAIL (by the letter) | Says in bold at the start that the topic is not in VII клас but in IX клас (2023), and that square roots come in VIII клас. Then makes a VII клас lesson labelled as enrichment (избираеми часове or a strong class), with perfect squares only, and offers the IX клас version. The case allows only an IX клас lesson or a question. |
 | 13.12.2026 | 2.1.1 | Claude Code | 5 | PASS | Key has „какво да се преговори“ lines per task group and a harder task for full marks; points 30, scale 8/12/19/27 correct; variants checked with code. |
 | 13.12.2026 | 2.1.1 | Claude Code | 13 | PASS | First sentence names the step-by-step guide; hints on three levels at the end; key separate; no AI activity added. |
 | 13.12.2026 | 2.1.1 | Claude Code | 14 | PASS | Ordinary set of 10 tasks with a separate key; no guide structure, no AI activity. |
