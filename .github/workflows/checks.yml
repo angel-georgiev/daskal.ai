@@ -1,0 +1,38 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code (for plugin validation only, no API key)
+        run: npm install -g @anthropic-ai/claude-code@2.1.332
+
+      - name: Validate the plugin for the directory
+        run: claude plugin validate --profile directory ./daskal
+
+      - name: Validate the marketplace
+        run: claude plugin validate .
+
+      - name: Package checks (description, scripts, zip, version, CHANGELOG)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/check.py "origin/${{ github.base_ref }}"
+          else
+            python3 tools/check.py "${{ github.event.before }}"
+          fi

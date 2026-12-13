@@ -9,9 +9,16 @@ Test cases for the skill in `daskal/`. This file is not part of the package and 
 3. Grade by reading the full answer and any Word file it produced. Do not grade from the assistant's own claim that it checked something.
 4. A case passes only if every condition in "Must pass" holds. Record the result in the run log.
 
-Run all cases on every new version and whenever a platform changes its default model.
+Run all cases once a year, with the September update, and whenever a platform changes its default model.
 
-Before every new version, count the characters in the `description` field of `daskal/skills/daskal/SKILL.md`. The limit is 1024; on 12.12.2026 it was 944. Any new trigger phrase needs an equal cut. Choose cuts from the D2 trigger results in the run log, not by guessing which phrases the model triggers on anyway.
+### On a pull request
+
+Every pull request shows two kinds of results next to the merge button:
+
+- **checks** (GitHub Actions, automatic): both plugin validations, the description length, no scripts in the package, the zip matching `daskal/`, and, when anything under `daskal/` changed, a higher version and a CHANGELOG entry for it. The same checks run locally with `python3 tools/check.py origin/main`.
+- **evals** (posted by Claude): the cases the change touches, run in Claude Code with the skill from the pull request and, for new cases, without the skill. Claude posts a commit status named `evals` with the pass count, and a pull request comment with the table and every failure. A pull request that changes nothing under `daskal/` gets the status "no package change". Merge only when both are green.
+
+Before every new version, check the length of the `description` field of `daskal/skills/daskal/SKILL.md` (`tools/check.py` prints it). The limit is 1024; on 13.12.2026 it was 975. Any new trigger phrase needs an equal cut. Choose cuts from the D2 trigger results in the run log, not by guessing which phrases the model triggers on anyway.
 
 ## Cases
 

@@ -193,6 +193,7 @@ daskal/                      същото съдържание, разархив
         └── zakon-*.txt          38 закона и наредби, пълни текстове
 .claude-plugin/marketplace.json   позволява инсталиране като плъгин направо оттук
 tools/build-zip.sh                пресъздава архива от папката daskal/
+tools/check.py                    проверките, които вървят при всяка промяна (и в .github/workflows/)
 CHANGELOG.md                      какво е ново във всяка версия
 evals.md                          тестови случаи за проверка преди нова версия
 LICENSE                           лиценз MIT
